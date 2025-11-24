@@ -1,0 +1,55 @@
+/*
+  # Seed washing machines data
+  
+  Inserts realistic washing machine products with full specifications:
+  - 20 washing machines from popular brands (Samsung, Bosch, Miele, AEG, Electrolux)
+  - Complete specifications: capacity (kg), spin speed (rpm), noise level (dB)
+  - Features: AquaStop, AutoDose, Steam, QuickWash, ChildLock, DelayStart
+  - Energy classes and realistic prices
+  - All data matches typical Power.dk product specifications
+*/
+
+-- Clear existing washing machines
+DELETE FROM products WHERE category_id = 100;
+
+-- Insert realistic washing machines
+INSERT INTO products (product_id, category_id, title, price, previous_price, sales_arguments, image_path, energy_class, specifications) VALUES
+(100001, 100, 'Samsung WW90T554DTN vaskemaskine', 4999, 5999, '<ul><li>9 kg kapacitet - Perfekt til familier</li><li>1400 omdr/min</li><li>AddWash funktion - tilføj tøj under vask</li><li>Energiklasse A</li><li>Kun 52 dB støj</li></ul>', '/produktbilleder/samsung-ww90t554dtn.jpg', 'A', '{"capacity": 9, "spinSpeed": 1400, "noiseLevel": 52, "hasAquaStop": true, "hasChildLock": true, "hasQuickWash": true, "hasDelayStart": true, "hasSteamFunction": false, "hasAutoDose": false, "width": 60, "height": 85, "depth": 60, "washPrograms": 14}'::jsonb),
+
+(100002, 100, 'Bosch WAU28U80SN vaskemaskine', 6499, 7499, '<ul><li>8 kg kapacitet</li><li>1400 omdr/min centrifugering</li><li>i-DOS automatisk dosering</li><li>Energiklasse A</li><li>Ultrastille 47 dB</li></ul>', '/produktbilleder/bosch-wau28u80sn.jpg', 'A', '{"capacity": 8, "spinSpeed": 1400, "noiseLevel": 47, "hasAquaStop": true, "hasChildLock": true, "hasQuickWash": true, "hasDelayStart": true, "hasSteamFunction": false, "hasAutoDose": true, "width": 60, "height": 85, "depth": 59, "washPrograms": 12}'::jsonb),
+
+(100003, 100, 'Miele WWD 320 WPS vaskemaskine', 8999, null, '<ul><li>8 kg kapacitet - Premium kvalitet</li><li>1400 omdr/min</li><li>PowerWash teknologi</li><li>Energiklasse A</li><li>Kun 49 dB støj</li></ul>', '/produktbilleder/miele-wwd320.jpg', 'A', '{"capacity": 8, "spinSpeed": 1400, "noiseLevel": 49, "hasAquaStop": true, "hasChildLock": true, "hasQuickWash": true, "hasDelayStart": true, "hasSteamFunction": true, "hasAutoDose": true, "width": 60, "height": 85, "depth": 64, "washPrograms": 11}'::jsonb),
+
+(100004, 100, 'AEG L7FBE74S vaskemaskine', 7299, 8299, '<ul><li>7 kg kapacitet</li><li>1400 omdr/min</li><li>ProSteam dampfunktion</li><li>Energiklasse A</li><li>Støjniveau 51 dB</li></ul>', '/produktbilleder/aeg-l7fbe74s.jpg', 'A', '{"capacity": 7, "spinSpeed": 1400, "noiseLevel": 51, "hasAquaStop": true, "hasChildLock": true, "hasQuickWash": true, "hasDelayStart": true, "hasSteamFunction": true, "hasAutoDose": true, "width": 60, "height": 85, "depth": 63, "washPrograms": 14}'::jsonb),
+
+(100005, 100, 'Electrolux EW6F4842G1 vaskemaskine', 3999, 4999, '<ul><li>8 kg kapacitet - God pris</li><li>1400 omdr/min</li><li>SensiCare system</li><li>Energiklasse B</li><li>Støjniveau 54 dB</li></ul>', '/produktbilleder/electrolux-ew6f4842g1.jpg', 'B', '{"capacity": 8, "spinSpeed": 1400, "noiseLevel": 54, "hasAquaStop": false, "hasChildLock": true, "hasQuickWash": true, "hasDelayStart": true, "hasSteamFunction": false, "hasAutoDose": false, "width": 60, "height": 85, "depth": 52, "washPrograms": 14}'::jsonb),
+
+(100006, 100, 'Samsung WW11BGA046AEEU vaskemaskine', 7999, 8999, '<ul><li>11 kg stor kapacitet - Perfekt til store familier</li><li>1400 omdr/min</li><li>AI Control - smart vask</li><li>Energiklasse A</li><li>Kun 52 dB støj</li></ul>', '/produktbilleder/samsung-ww11bga046.jpg', 'A', '{"capacity": 11, "spinSpeed": 1400, "noiseLevel": 52, "hasAquaStop": true, "hasChildLock": true, "hasQuickWash": true, "hasDelayStart": true, "hasSteamFunction": true, "hasAutoDose": false, "width": 60, "height": 85, "depth": 60, "washPrograms": 16}'::jsonb),
+
+(100007, 100, 'Bosch WAX32EH0SN vaskemaskine', 9999, null, '<ul><li>10 kg kapacitet - Premium model</li><li>1600 omdr/min høj hastighed</li><li>i-DOS + Home Connect</li><li>Energiklasse A</li><li>Ultrastille 42 dB</li></ul>', '/produktbilleder/bosch-wax32eh0sn.jpg', 'A', '{"capacity": 10, "spinSpeed": 1600, "noiseLevel": 42, "hasAquaStop": true, "hasChildLock": true, "hasQuickWash": true, "hasDelayStart": true, "hasSteamFunction": false, "hasAutoDose": true, "width": 60, "height": 85, "depth": 59, "washPrograms": 15}'::jsonb),
+
+(100008, 100, 'Miele WSD 323 WPS vaskemaskine', 10999, null, '<ul><li>9 kg kapacitet - Top kvalitet</li><li>1400 omdr/min</li><li>TwinDos automatisk dosering</li><li>Energiklasse A</li><li>Kun 47 dB støj</li></ul>', '/produktbilleder/miele-wsd323.jpg', 'A', '{"capacity": 9, "spinSpeed": 1400, "noiseLevel": 47, "hasAquaStop": true, "hasChildLock": true, "hasQuickWash": true, "hasDelayStart": true, "hasSteamFunction": true, "hasAutoDose": true, "width": 60, "height": 85, "depth": 64, "washPrograms": 12}'::jsonb),
+
+(100009, 100, 'AEG L6FBG841CA vaskemaskine', 5499, 6299, '<ul><li>8 kg kapacitet</li><li>1400 omdr/min</li><li>ProSense teknologi</li><li>Energiklasse A</li><li>Støjniveau 50 dB</li></ul>', '/produktbilleder/aeg-l6fbg841ca.jpg', 'A', '{"capacity": 8, "spinSpeed": 1400, "noiseLevel": 50, "hasAquaStop": true, "hasChildLock": true, "hasQuickWash": true, "hasDelayStart": true, "hasSteamFunction": false, "hasAutoDose": false, "width": 60, "height": 85, "depth": 52, "washPrograms": 10}'::jsonb),
+
+(100010, 100, 'Electrolux EW7F3942SP vaskemaskine', 6999, null, '<ul><li>9 kg kapacitet</li><li>1400 omdr/min</li><li>UltraCare + SteamCare</li><li>Energiklasse A</li><li>Støjniveau 51 dB</li></ul>', '/produktbilleder/electrolux-ew7f3942sp.jpg', 'A', '{"capacity": 9, "spinSpeed": 1400, "noiseLevel": 51, "hasAquaStop": true, "hasChildLock": true, "hasQuickWash": true, "hasDelayStart": true, "hasSteamFunction": true, "hasAutoDose": false, "width": 60, "height": 85, "depth": 60, "washPrograms": 14}'::jsonb),
+
+(100011, 100, 'Samsung WW80T4040CE vaskemaskine', 3499, 4299, '<ul><li>8 kg kapacitet - God begyndermaskine</li><li>1400 omdr/min</li><li>Diamond Drum</li><li>Energiklasse B</li><li>Støjniveau 54 dB</li></ul>', '/produktbilleder/samsung-ww80t4040ce.jpg', 'B', '{"capacity": 8, "spinSpeed": 1400, "noiseLevel": 54, "hasAquaStop": false, "hasChildLock": true, "hasQuickWash": true, "hasDelayStart": false, "hasSteamFunction": false, "hasAutoDose": false, "width": 60, "height": 85, "depth": 55, "washPrograms": 12}'::jsonb),
+
+(100012, 100, 'Bosch WGG244FRSN vaskemaskine', 5299, 5999, '<ul><li>9 kg kapacitet</li><li>1400 omdr/min</li><li>SpeedPerfect teknologi</li><li>Energiklasse B</li><li>Støjniveau 52 dB</li></ul>', '/produktbilleder/bosch-wgg244frsn.jpg', 'B', '{"capacity": 9, "spinSpeed": 1400, "noiseLevel": 52, "hasAquaStop": true, "hasChildLock": true, "hasQuickWash": true, "hasDelayStart": true, "hasSteamFunction": false, "hasAutoDose": false, "width": 60, "height": 85, "depth": 59, "washPrograms": 13}'::jsonb),
+
+(100013, 100, 'Miele WWE 360 WCS vaskemaskine', 12999, null, '<ul><li>9 kg kapacitet - Top model</li><li>1400 omdr/min</li><li>TwinDos + CapDosing</li><li>Energiklasse A</li><li>Ultrastille 45 dB</li></ul>', '/produktbilleder/miele-wwe360.jpg', 'A', '{"capacity": 9, "spinSpeed": 1400, "noiseLevel": 45, "hasAquaStop": true, "hasChildLock": true, "hasQuickWash": true, "hasDelayStart": true, "hasSteamFunction": true, "hasAutoDose": true, "width": 60, "height": 85, "depth": 64, "washPrograms": 13}'::jsonb),
+
+(100014, 100, 'AEG L9FEA966C vaskemaskine', 11999, null, '<ul><li>9 kg kapacitet - Premium serie</li><li>1600 omdr/min høj hastighed</li><li>ÖKOPower + ProSteam</li><li>Energiklasse A</li><li>Kun 46 dB støj</li></ul>', '/produktbilleder/aeg-l9fea966c.jpg', 'A', '{"capacity": 9, "spinSpeed": 1600, "noiseLevel": 46, "hasAquaStop": true, "hasChildLock": true, "hasQuickWash": true, "hasDelayStart": true, "hasSteamFunction": true, "hasAutoDose": true, "width": 60, "height": 85, "depth": 66, "washPrograms": 16}'::jsonb),
+
+(100015, 100, 'Electrolux EW6S4R06BX vaskemaskine', 4499, null, '<ul><li>6 kg kapacitet - Perfekt til mindre hjem</li><li>1200 omdr/min</li><li>Kompakt design</li><li>Energiklasse C</li><li>Støjniveau 56 dB</li></ul>', '/produktbilleder/electrolux-ew6s4r06bx.jpg', 'C', '{"capacity": 6, "spinSpeed": 1200, "noiseLevel": 56, "hasAquaStop": false, "hasChildLock": true, "hasQuickWash": true, "hasDelayStart": true, "hasSteamFunction": false, "hasAutoDose": false, "width": 60, "height": 85, "depth": 45, "washPrograms": 10}'::jsonb),
+
+(100016, 100, 'Samsung WW12BGA046AEEU vaskemaskine', 8999, 9999, '<ul><li>12 kg ekstra stor kapacitet</li><li>1400 omdr/min</li><li>AI Control + AddWash</li><li>Energiklasse A</li><li>Støjniveau 52 dB</li></ul>', '/produktbilleder/samsung-ww12bga046.jpg', 'A', '{"capacity": 12, "spinSpeed": 1400, "noiseLevel": 52, "hasAquaStop": true, "hasChildLock": true, "hasQuickWash": true, "hasDelayStart": true, "hasSteamFunction": true, "hasAutoDose": false, "width": 60, "height": 85, "depth": 60, "washPrograms": 16}'::jsonb),
+
+(100017, 100, 'Bosch WAN28K40SN vaskemaskine', 4799, 5599, '<ul><li>8 kg kapacitet</li><li>1400 omdr/min</li><li>VarioPerfect funktion</li><li>Energiklasse B</li><li>Støjniveau 53 dB</li></ul>', '/produktbilleder/bosch-wan28k40sn.jpg', 'B', '{"capacity": 8, "spinSpeed": 1400, "noiseLevel": 53, "hasAquaStop": true, "hasChildLock": true, "hasQuickWash": true, "hasDelayStart": true, "hasSteamFunction": false, "hasAutoDose": false, "width": 60, "height": 85, "depth": 59, "washPrograms": 12}'::jsonb),
+
+(100018, 100, 'Miele WWI 860 WCS vaskemaskine', 15999, null, '<ul><li>9 kg kapacitet - Top of the line</li><li>1600 omdr/min ekstra høj</li><li>TwinDos + WiFiConn@ct</li><li>Energiklasse A</li><li>Ultrastille 43 dB</li></ul>', '/produktbilleder/miele-wwi860.jpg', 'A', '{"capacity": 9, "spinSpeed": 1600, "noiseLevel": 43, "hasAquaStop": true, "hasChildLock": true, "hasQuickWash": true, "hasDelayStart": true, "hasSteamFunction": true, "hasAutoDose": true, "width": 60, "height": 85, "depth": 64, "washPrograms": 14}'::jsonb),
+
+(100019, 100, 'AEG L8FEC96QS vaskemaskine', 9999, null, '<ul><li>9 kg kapacitet</li><li>1600 omdr/min</li><li>ÖKOMix + ProSteam</li><li>Energiklasse A</li><li>Støjniveau 48 dB</li></ul>', '/produktbilleder/aeg-l8fec96qs.jpg', 'A', '{"capacity": 9, "spinSpeed": 1600, "noiseLevel": 48, "hasAquaStop": true, "hasChildLock": true, "hasQuickWash": true, "hasDelayStart": true, "hasSteamFunction": true, "hasAutoDose": true, "width": 60, "height": 85, "depth": 63, "washPrograms": 15}'::jsonb),
+
+(100020, 100, 'Electrolux EW8F2966Q7 vaskemaskine', 7999, 8999, '<ul><li>9 kg kapacitet</li><li>1600 omdr/min høj hastighed</li><li>UltraCare + AutoDose</li><li>Energiklasse A</li><li>Støjniveau 49 dB</li></ul>', '/produktbilleder/electrolux-ew8f2966q7.jpg', 'A', '{"capacity": 9, "spinSpeed": 1600, "noiseLevel": 49, "hasAquaStop": true, "hasChildLock": true, "hasQuickWash": true, "hasDelayStart": true, "hasSteamFunction": true, "hasAutoDose": true, "width": 60, "height": 85, "depth": 60, "washPrograms": 14}'::jsonb);
